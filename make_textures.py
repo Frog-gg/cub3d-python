@@ -1,12 +1,3 @@
-"""Скрипт для создания процедурных текстур стен.
-
-Генерирует 5 текстур 64x64:
-- north.png, south.png — кирпичная кладка
-- west.png — каменные блоки
-- east.png — металлические плиты
-- door.png — деревянная дверь с ручкой и петлями
-"""
-
 import os
 import random
 
@@ -109,7 +100,6 @@ def make_metal(base, highlight):
 
 
 def make_door_texture():
-    """Текстура деревянной двери с ручкой и петлями."""
     surface = pygame.Surface((TEX_SIZE, TEX_SIZE))
 
     wood_base = (90, 55, 30)
@@ -119,7 +109,6 @@ def make_door_texture():
 
     surface.fill(wood_dark)
 
-    # Вертикальные доски (3 штуки)
     plank_width = TEX_SIZE // 3
     for i in range(3):
         x = i * plank_width
@@ -140,17 +129,14 @@ def make_door_texture():
 
         pygame.draw.line(surface, wood_dark, (x, 0), (x, TEX_SIZE), 1)
 
-    # Горизонтальные перемычки
     for y_pos in [4, TEX_SIZE - 6]:
         pygame.draw.rect(surface, wood_dark, (0, y_pos, TEX_SIZE, 3))
 
-    # Петли слева
     for hinge_y in [12, TEX_SIZE - 18]:
         pygame.draw.rect(surface, metal, (2, hinge_y, 6, 10))
         pygame.draw.rect(surface, metal_dark, (2, hinge_y + 9, 6, 1))
         pygame.draw.circle(surface, metal_dark, (5, hinge_y + 5), 2)
 
-    # Ручка справа посередине
     handle_y = TEX_SIZE // 2
     handle_x = TEX_SIZE - 14
     pygame.draw.circle(surface, metal, (handle_x + 5, handle_y), 6)
@@ -161,7 +147,6 @@ def make_door_texture():
                      (handle_x - 3, handle_y - 1),
                      (handle_x + 5, handle_y - 1), 1)
 
-    # Градиент тени снизу
     for y in range(TEX_SIZE):
         alpha = int(50 * (y / TEX_SIZE))
         shade = pygame.Surface((TEX_SIZE, 1), pygame.SRCALPHA)
@@ -171,7 +156,6 @@ def make_door_texture():
     return surface
 
 def make_pillar_texture():
-    """Текстура колонны (каменный столб)."""
     surface = pygame.Surface((TEX_SIZE, TEX_SIZE), pygame.SRCALPHA)
     surface.fill((0, 0, 0, 0))  # прозрачный фон
     
@@ -179,13 +163,10 @@ def make_pillar_texture():
     stone_dark = (80, 80, 90)
     stone_light = (160, 160, 170)
     
-    # Основание колонны (широкое)
     pygame.draw.rect(surface, stone_dark, (8, 50, 48, 12))
     pygame.draw.rect(surface, stone, (10, 48, 44, 10))
     
-    # Тело колонны (цилиндр)
     for y in range(10, 50):
-        # Градиент для объёма (светлее в центре)
         for x in range(16, 48):
             dist_from_center = abs(x - 32) / 16
             brightness = 1.0 - dist_from_center * 0.3
@@ -196,11 +177,9 @@ def make_pillar_texture():
             )
             surface.set_at((x, y), color)
     
-    # Вертикальные линии (каннелюры)
     for x in [20, 24, 28, 32, 36, 40, 44]:
         pygame.draw.line(surface, stone_dark, (x, 10), (x, 48), 1)
     
-    # Капитель (верхняя часть)
     pygame.draw.rect(surface, stone_light, (12, 8, 40, 4))
     pygame.draw.rect(surface, stone, (10, 6, 44, 4))
     
@@ -208,7 +187,6 @@ def make_pillar_texture():
 
 
 def make_barrel_texture():
-    """Текстура бочки."""
     surface = pygame.Surface((TEX_SIZE, TEX_SIZE), pygame.SRCALPHA)
     surface.fill((0, 0, 0, 0))
     
@@ -216,9 +194,7 @@ def make_barrel_texture():
     wood_dark = (60, 35, 18)
     metal = (100, 100, 110)
     
-    # Тело бочки (овал)
     for y in range(15, 55):
-        # Форма бочки (шире в середине)
         width = 40 - abs(y - 35) * 0.5
         x_start = int(32 - width / 2)
         x_end = int(32 + width / 2)
@@ -232,14 +208,12 @@ def make_barrel_texture():
             )
             surface.set_at((x, y), color)
     
-    # Металлические обручи
     for y_pos in [20, 35, 50]:
         width = 40 - abs(y_pos - 35) * 0.5
         x_start = int(32 - width / 2)
         x_end = int(32 + width / 2)
         pygame.draw.line(surface, metal, (x_start, y_pos), (x_end, y_pos), 2)
     
-    # Верх и низ бочки
     pygame.draw.ellipse(surface, wood_dark, (12, 12, 40, 8))
     pygame.draw.ellipse(surface, wood_dark, (12, 52, 40, 8))
     
@@ -247,7 +221,6 @@ def make_barrel_texture():
 
 
 def make_torch_texture():
-    """Текстура факела с пламенем."""
     surface = pygame.Surface((TEX_SIZE, TEX_SIZE), pygame.SRCALPHA)
     surface.fill((0, 0, 0, 0))
     
@@ -256,21 +229,14 @@ def make_torch_texture():
     fire_orange = (255, 140, 50)
     fire_red = (200, 50, 20)
     
-    # Деревянная рукоять
     pygame.draw.rect(surface, wood, (28, 35, 8, 25))
     
-    # Обмотка тканью
     pygame.draw.rect(surface, (100, 80, 60), (26, 32, 12, 6))
     
-    # Пламя (несколько слоёв)
-    # Внешнее (красное)
     pygame.draw.ellipse(surface, fire_red, (20, 10, 24, 25))
-    # Среднее (оранжевое)
     pygame.draw.ellipse(surface, fire_orange, (24, 15, 16, 18))
-    # Внутреннее (жёлтое)
     pygame.draw.ellipse(surface, fire_yellow, (28, 20, 8, 10))
     
-    # Искры
     for _ in range(5):
         spark_x = random.randint(25, 39)
         spark_y = random.randint(5, 20)
@@ -280,7 +246,6 @@ def make_torch_texture():
 
 
 def main():
-    """Создать все текстуры и сохранить в папку textures/."""
     pygame.init()
     os.makedirs("textures", exist_ok=True)
 
