@@ -1,5 +1,3 @@
-"""Алгоритм DDA для рейкастинга."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -9,7 +7,6 @@ from .scene import Scene
 
 @dataclass
 class RayHit:
-    """Результат трассировки одного луча."""
 
     distance: float
     side: int
@@ -71,7 +68,6 @@ def cast_ray(
             hit_cell = cell
             break
         elif cell == "2":
-            # Дверь: считаем стеной, если закрыта больше чем наполовину
             door_state = scene.doors.get((map_x, map_y), 0.0)
             if door_state < 0.95:
                 hit_cell = cell
