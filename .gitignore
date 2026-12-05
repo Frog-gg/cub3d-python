@@ -1,22 +1,17 @@
-# Python
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Виртуальное окружение
 .venv/
 venv/
 
-# Кэши инструментов
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
 
-# IDE
 .vscode/
 .idea/
 *.swp
 
-# Промежуточные файлы
 out.png
 *.pyc
