@@ -1,8 +1,3 @@
-"""Точка входа программы cub3D.
-
-Запуск:  python main.py <файл.cub>
-"""
-
 from __future__ import annotations
 
 import sys
