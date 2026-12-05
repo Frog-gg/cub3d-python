@@ -12,7 +12,7 @@ class RayHit:
     side: int
     wall_x: float
     texture_name: str
-    door_state: float = 0.0  # текущая степень открытия (0..1)
+    door_state: float = 0.0  
 
 
 def cast_ray(
