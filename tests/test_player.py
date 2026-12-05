@@ -1,5 +1,3 @@
-"""Тесты на модель игрока."""
-
 import math
 
 import pytest
