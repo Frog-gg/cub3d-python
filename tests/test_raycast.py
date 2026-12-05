@@ -1,5 +1,3 @@
-"""Тесты на рейкастинг."""
-
 import pytest
 
 from cub3d.parser import parse_scene
@@ -8,12 +6,10 @@ from cub3d.raycast import cast_ray
 
 @pytest.fixture
 def simple_scene():
-    """Загрузить простую сцену для тестов."""
     return parse_scene("maps/simple.cub")
 
 
 def test_ray_north(simple_scene):
-    """Луч на север из центра комнаты должен найти стену."""
     hit = cast_ray(
         pos_x=4.5,
         pos_y=3.5,
@@ -30,7 +26,6 @@ def test_ray_north(simple_scene):
 
 
 def test_ray_south(simple_scene):
-    """Луч на юг."""
     hit = cast_ray(
         pos_x=4.5,
         pos_y=3.5,
@@ -47,7 +42,6 @@ def test_ray_south(simple_scene):
 
 
 def test_ray_east(simple_scene):
-    """Луч на восток упирается во внутреннюю стену на x=7."""
     hit = cast_ray(
         pos_x=4.5,
         pos_y=3.5,
@@ -64,7 +58,6 @@ def test_ray_east(simple_scene):
 
 
 def test_ray_west(simple_scene):
-    """Луч на запад упирается в стену на x=1."""
     hit = cast_ray(
         pos_x=4.5,
         pos_y=3.5,
@@ -79,8 +72,6 @@ def test_ray_west(simple_scene):
     assert hit.side == 0
     assert hit.texture_name == "WE"
 
-    """Тесты на парсер .cub файлов."""
-
 
 import pytest
 
@@ -88,7 +79,6 @@ from cub3d.errors import SceneFormatError
 
 
 def test_parse_simple_cub():
-    """Разбор maps/simple.cub: размер карты, стартовая клетка, цвета, текстуры."""
     scene = parse_scene("maps/simple.cub")
     assert scene.width == 10
     assert scene.height == 8
@@ -104,7 +94,6 @@ def test_parse_simple_cub():
 
 
 def test_parse_bad_open_edge():
-    """Карта не замкнута: проходимая клетка граничит с краем."""
     with pytest.raises(SceneFormatError, match="не замкнута"):
         parse_scene("maps/bad/open_edge.cub")
 
@@ -118,7 +107,6 @@ def test_parse_bad_open_edge():
     ],
 )
 def test_parse_color_valid(color_str, expected):
-    """Корректные цвета."""
     from cub3d.parser import _parse_color
 
     assert _parse_color(color_str, 1) == expected
@@ -135,7 +123,6 @@ def test_parse_color_valid(color_str, expected):
     ],
 )
 def test_parse_color_invalid(color_str):
-    """Некорректные цвета."""
     from cub3d.parser import _parse_color
 
     with pytest.raises(SceneFormatError):
