@@ -1,5 +1,3 @@
-"""Модель сцены cub3D."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -7,7 +5,6 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Scene:
-    """Описание сцены после успешного парсинга."""
 
     textures: dict[str, str] = field(default_factory=dict)
     floor_color: tuple[int, int, int] | None = None
@@ -17,9 +14,7 @@ class Scene:
     spawn_y: float = 0.0
     spawn_dir: str = "N"
 
-    # Текущее состояние двери (0..1, плавно меняется)
     doors: dict[tuple[int, int], float] = field(default_factory=dict)
-    # Целевое состояние двери (0 или 1)
     door_targets: dict[tuple[int, int], float] = field(default_factory=dict)
 
     @property
@@ -56,23 +51,19 @@ class Scene:
         return self.doors.get((x, y), 0.0) >= 0.95
 
     def toggle_door(self, x: int, y: int) -> None:
-        """Переключить ЦЕЛЕВОЕ состояние двери (анимация запустится сама)."""
         if self.is_door(x, y):
             current_target = self.door_targets.get((x, y), 0.0)
             self.door_targets[(x, y)] = 1.0 if current_target < 0.5 else 0.0
             print(f"Дверь ({x}, {y}): цель = {self.door_targets[(x, y)]}")
 
     def update_doors(self, dt: float) -> None:
-        """Плавно двигать все двери к их целевому состоянию."""
-        door_speed = 3.0  # полное открытие за ~0.33 сек
+        door_speed = 3.0  
         for pos, state in list(self.doors.items()):
             target = self.door_targets.get(pos, 0.0)
 
             if state < target:
-                # Двигаем к открытию, но не дальше цели
                 self.doors[pos] = min(target, state + door_speed * dt)
             elif state > target:
-                # Двигаем к закрытию, но не дальше цели
                 self.doors[pos] = max(target, state - door_speed * dt)
 
     def is_walkable(self, x: int, y: int) -> bool:
@@ -84,7 +75,6 @@ class Scene:
         return False
 
     def get_sprite_at(self, x: int, y: int) -> str | None:
-        """Вернуть тип спрайта в клетке (x, y) или None."""
         cell = self.cell(x, y)
         if cell == "3":
             return "pillar"
